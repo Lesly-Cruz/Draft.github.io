@@ -298,12 +298,12 @@ function mousePressed() {
     gameState = "THREAD";
 
   } else if (gameState === "TIE") {
-    // stitsch
+   
     currentStep = 0;
     gameState = "PATA";
 
   } else if (gameState === "PATA") {
-    // Same target dot positions as in pataStage()
+   
    var dotX = [
     width * 0.48, 
     width * 0.51, 
