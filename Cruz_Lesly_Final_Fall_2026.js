@@ -1,5 +1,7 @@
 var flowerImgs = [];
 var flowerStep = 0;
+var vineImgs = [];
+var vineStep = 0;
 var savedX = [];
 var savedY = [];
 var gameState = "OPENING";
@@ -9,11 +11,14 @@ var currentStep = 0;
 
 function preload() {
 cursorImg = loadImage("Needlecopy.png");
-  for (var i = 0; i < 9; i++) {
-    petalImgs[i] = loadImage("step" + (i + 1) + ".png");
-  }
-  for (var j = 0; j < 6; j++) {
+ for (var i = 0; i < 10; i++) {
+  petalImgs[i] = loadImage("step" + (i + 1) + ".png");
+}
+for (var j = 0; j < 9; j++) {
   flowerImgs[j] = loadImage("flower" + (j + 1) + ".png");
+}
+ for (var k = 0; k < 6; k++) {
+  vineImgs[k] = loadImage("Back" + (k + 1) + ".png");
 }
 }
 
@@ -47,7 +52,8 @@ function draw() {
     drawEndCard();
   }
 
-    if (gameState === "TIE" || gameState === "PATA" || gameState === "BACKSTITCH") {
+  if (gameState === "TIE" || gameState === "PATA" || gameState === "ADD" || gameState === "BACKSTITCH") {
+
     noCursor();
 
     var needleH = 150;
@@ -127,25 +133,27 @@ function pataStage() {
   var imgW = imgH * (petalImgs[currentStep].width / petalImgs[currentStep].height);
   image(petalImgs[currentStep], width / 2, height * 0.52, imgW, imgH);
 
-  var dotX = [
-    width * 0.45, 
-    width * 0.55, 
-    width * 0.44, 
-    width * 0.56, 
-    width * 0.44, 
-    width * 0.56, 
-    width * 0.45, 
-    width * 0.55  
+   var dotX = [
+    width * 0.48, 
+    width * 0.51, 
+    width * 0.47, 
+    width * 0.52,
+    width * 0.47, 
+    width * 0.53, 
+    width * 0.46,
+    width * 0.53, 
+    width * 0.48  
   ];
   var dotY = [
-    height * 0.32,
-    height * 0.32,
-    height * 0.38,
-    height * 0.43,
-    height * 0.48,
     height * 0.53,
-    height * 0.58,
-    height * 0.65
+    height * 0.54,
+    height * 0.56,
+    height * 0.57,
+    height * 0.59,
+    height * 0.55,
+    height * 0.62,
+    height * 0.68,
+    height * 0.72
   ];
 
  
@@ -170,33 +178,38 @@ function pataStage() {
 }
 
 function addPetalsCard() {
-  background(245, 235, 220);
+  background(235, 230, 220);
 
-  // Draw the current multi-petal flower frame
-  var fH = min(width, height) * 0.65;
+ 
+  var fH = min(width, height) * 0.75;
   var fW = fH * (flowerImgs[flowerStep].width / flowerImgs[flowerStep].height);
-  image(flowerImgs[flowerStep], width / 2, height * 0.54, fW, fH);
+  image(flowerImgs[flowerStep], width / 2, height * 0.53, fW, fH);
 
-  // Target dots placed over the 5 remaining blank petals in order
+ 
   var petalDotX = [
-    width * 0.62, 
-    width * 0.38, 
-    width * 0.60, 
-    width * 0.39, 
-    width * 0.59 
+    width * 0.58, 
+    width * 0.42, 
+    width * 0.37, 
+    width * 0.42, 
+    width * 0.50, 
+    width * 0.59, 
+    width * 0.61, 
+    width * 0.50  
   ];
   var petalDotY = [
+    height * 0.63,
+    height * 0.63,
+    height * 0.51,
+    height * 0.38,
+    height * 0.33,
+    height * 0.39,
     height * 0.52,
-    height * 0.52,
-    height * 0.64,
-    height * 0.42,
-    height * 0.41
+    height * 0.51
   ];
 
-  
   if (flowerStep < petalDotX.length) {
     noStroke();
-    fill(255, 180, 0, 210);
+    fill(255, 180, 0, 220);
     circle(petalDotX[flowerStep], petalDotY[flowerStep], 35);
   }
 
@@ -204,63 +217,80 @@ function addPetalsCard() {
   fill(40);
   textSize(min(width, height) * 0.028);
   text(
-    "Now we will repeat this step for how many petals we want. For this project we will aim for 8 (" + flowerStep + "/5)",
+    "Repeat la pata del gallo for all 8 petals & center! (" + flowerStep + "/8)",
     width * 0.1,
     30,
     width * 0.8,
-    70
+    60
   );
+
 }
 
 
 
 function backstitchStage() {
-  background(245, 235, 220);
+  background(235, 230, 220);
 
-  noStroke();
-  fill(210, 30, 70);
-  circle(width * 0.5, height * 0.3, 120);
 
-  var stemX = [width * 0.5, width * 0.5, width * 0.5, width * 0.5];
-  var stemY = [height * 0.42, height * 0.52, height * 0.62, height * 0.72];
+  var vH = min(width, height) * 0.75;
+  var vW = vH * (vineImgs[vineStep].width / vineImgs[vineStep].height);
+  image(vineImgs[vineStep], width / 2, height * 0.53, vW, vH);
 
-  stroke(40, 140, 60);
-  strokeWeight(5);
-  for (var i = 0; i < savedX.length - 1; i++) {
-    line(savedX[i], savedY[i], savedX[i + 1], savedY[i + 1]);
-  }
+  
+  var vineDotX = [
+    width * 0.48,
+    width * 0.42, 
+    width * 0.34,
+    width * 0.38, 
+    width * 0.40  
+  ];
+  var vineDotY = [
+    height * 0.64,
+    height * 0.73,
+    height * 0.65,
+    height * 0.54,
+    height * 0.60
+  ];
 
+ 
   var needleH = 150;
   var needleW = needleH * (cursorImg.width / cursorImg.height);
   var eyeX = mouseX - (needleW * 0.27);
   var eyeY = mouseY - (needleH * 0.82);
-  if (savedX.length > 0) {
-    line(savedX[savedX.length - 1], savedY[savedY.length - 1], eyeX, eyeY);
-  }
 
- 
-  if (currentStep < stemX.length) {
+  if (vineStep < vineDotX.length) {
+    stroke(30, 120, 50);
+    strokeWeight(4);
+    line(vineDotX[vineStep], vineDotY[vineStep], eyeX, eyeY);
+
     noStroke();
-    fill(255, 180, 0);
-    circle(stemX[currentStep], stemY[currentStep], 30);
+    fill(255, 180, 0, 220);
+    circle(vineDotX[vineStep], vineDotY[vineStep], 35);
   }
 
   noStroke();
   fill(40);
-  textSize(20);
-  text("Finish off with a backstitch along the stem!", width / 2, 50);
+  textSize(min(width, height) * 0.028);
+  text("Finish off with a backstitch along the stem! (" + vineStep + "/5)", width / 2, 45);
 }
 
+
 function drawEndCard() {
-  background(245, 235, 220);
+  background(235, 230, 220);
+
+
+  var endH = min(width, height) * 0.48;
+  var endW = endH * (vineImgs[5].width / vineImgs[5].height);
+  image(vineImgs[5], width / 2, height * 0.36, endW, endH);
+
   noStroke();
   fill(180, 40, 60);
-  textSize(min(width, height) * 0.04);
-  text("Congratulations! You have now made a flower :)", width * 0.1, height * 0.35, width * 0.8, height * 0.2);
+  textSize(min(width, height) * 0.038);
+  text("Congratulations! You have now made a flower :)", width * 0.1, height * 0.66, width * 0.8, height * 0.12);
 
   fill(40);
   textSize(20);
-  text("Click anywhere to play again", width / 2, height * 0.65);
+  text("Click anywhere to play again", width / 2, height * 0.82);
 }
 
 function mousePressed() {
@@ -274,14 +304,29 @@ function mousePressed() {
 
   } else if (gameState === "PATA") {
     // Same target dot positions as in pataStage()
-    var dotX = [
-      width * 0.45, width * 0.55, width * 0.44, width * 0.56,
-      width * 0.44, width * 0.56, width * 0.45, width * 0.55
-    ];
-    var dotY = [
-      height * 0.32, height * 0.32, height * 0.38, height * 0.43,
-      height * 0.48, height * 0.53, height * 0.58, height * 0.65
-    ];
+   var dotX = [
+    width * 0.48, 
+    width * 0.51, 
+    width * 0.47, 
+    width * 0.52, 
+    width * 0.47, 
+    width * 0.53, 
+    width * 0.46,
+    width * 0.53,
+    width * 0.48  
+  ];
+  var dotY = [
+    height * 0.53,
+    height * 0.54,
+    height * 0.56,
+    height * 0.57,
+    height * 0.59,
+    height * 0.55,
+    height * 0.62,
+    height * 0.68,
+    height * 0.72
+  ];
+
 
   
     if (dist(dotX[currentStep], dotY[currentStep], mouseX, mouseY) < 35) {
@@ -293,13 +338,18 @@ function mousePressed() {
     }
 
    } else if (gameState === "ADD") {
-    var petalDotX = [width * 0.62, width * 0.38, width * 0.60, width * 0.39, width * 0.59];
-    var petalDotY = [height * 0.52, height * 0.52, height * 0.64, height * 0.42, height * 0.41];
+    var petalDotX = [
+      width * 0.58, width * 0.42, width * 0.37, width * 0.42,
+      width * 0.50, width * 0.59, width * 0.61, width * 0.50
+    ];
+    var petalDotY = [
+      height * 0.63, height * 0.63, height * 0.51, height * 0.38,
+      height * 0.33, height * 0.39, height * 0.52, height * 0.51
+    ];
 
     if (dist(petalDotX[flowerStep], petalDotY[flowerStep], mouseX, mouseY) < 40) {
       flowerStep++;
-      // Once all 8 petals are filled (showing flower6.png), move to the stem backstitch!
-      if (flowerStep >= 5) {
+      if (flowerStep >= 8) {
         savedX = [width * 0.5];
         savedY = [height * 0.55];
         currentStep = 1;
@@ -308,23 +358,17 @@ function mousePressed() {
     }
 
 
+  } else if (gameState === "BACKSTITCH") {
+    var vineDotX = [width * 0.48, width * 0.42, width * 0.34, width * 0.38, width * 0.40];
+    var vineDotY = [height * 0.64, height * 0.73, height * 0.65, height * 0.54, height * 0.60];
 
-
-} else if (gameState === "BACKSTITCH") {
-    var stemX = [width * 0.5, width * 0.5, width * 0.5, width * 0.5];
-    var stemY = [height * 0.42, height * 0.52, height * 0.62, height * 0.72];
-
-   
-    if (dist(stemX[currentStep], stemY[currentStep], mouseX, mouseY) < 35) {
-      savedX.push(stemX[currentStep]);
-      savedY.push(stemY[currentStep]);
-      currentStep++;
-      if (currentStep >= stemX.length) {
+    if (dist(vineDotX[vineStep], vineDotY[vineStep], mouseX, mouseY) < 40) {
+      vineStep++;
+      if (vineStep >= 5) {
         gameState = "END";
       }
     }
- 
-
+    
     } else if (gameState === "END") {
     currentStep = 0;
     flowerStep = 0;
@@ -332,7 +376,6 @@ function mousePressed() {
     savedY = [];
     gameState = "OPENING";
   }
-
   return false;
 }
 
